@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AURA Night Club — Menu | New Alamein</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg-main:#060712; --bg-card:#0e1124; --neon-blue:#1e6bff; --neon-purple:#8a2be2; --warm-gold:#f5b041; --text-main:#f4f6ff; --text-muted:#9aa3c7; --border-glow:rgba(30,107,255,0.28); }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body { background-color:var(--bg-main); background-image:radial-gradient(circle at 50% -10%,rgba(30,107,255,0.25),transparent 55%),radial-gradient(circle at 90% 25%,rgba(138,43,226,0.16),transparent 45%),radial-gradient(circle at 10% 80%,rgba(245,176,65,0.08),transparent 45%); color:var(--text-main); font-family:'Montserrat',sans-serif; min-height:100vh; padding-bottom:95px; }
+    .hero { position:relative; text-align:center; padding:36px 20px 24px; border-bottom:1px solid rgba(255,255,255,0.06); overflow:hidden; }
+    .lang-switch { position:absolute; top:16px; right:16px; display:flex; background:rgba(14,17,36,0.85); border:1px solid var(--border-glow); border-radius:20px; padding:3px; z-index:10; }
+    .lang-btn { background:transparent; border:none; color:var(--text-muted); font-size:11px; font-weight:600; padding:5px 10px; border-radius:16px; cursor:pointer; transition:0.25s; }
+    .lang-btn.active { background:var(--neon-blue); color:#fff; box-shadow:0 0 12px rgba(30,107,255,0.6); }
+    .neon-rings { width:74px; height:74px; margin:0 auto 14px; border-radius:50%; border:2px solid var(--neon-blue); box-shadow:0 0 18px rgba(30,107,255,0.7),inset 0 0 14px rgba(138,43,226,0.6); display:flex; align-items:center; justify-content:center; position:relative; }
+    .neon-rings::before { content:""; position:absolute; inset:6px; border-radius:50%; border:1.5px solid var(--neon-purple); box-shadow:0 0 10px rgba(138,43,226,0.8); }
+    .neon-rings span { font-family:'Cinzel',serif; font-size:24px; font-weight:700; letter-spacing:2px; color:#fff; text-shadow:0 0 10px var(--neon-blue); }
+    h1.brand-title { font-family:'Cinzel',serif; font-size:32px; letter-spacing:6px; font-weight:700; color:#ffffff; text-shadow:0 0 20px rgba(30,107,255,0.65); margin-bottom:4px; }
+    .brand-sub { font-size:11px; letter-spacing:3.5px; text-transform:uppercase; color:var(--warm-gold); margin-bottom:10px; }
+    .brand-loc { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); background:rgba(255,255,255,0.04); padding:5px 12px; border-radius:20px; border:1px solid rgba(255,255,255,0.07); }
+    .controls-sticky { position:sticky; top:0; z-index:20; background:rgba(6,7,18,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .search-box { position:relative; margin-bottom:10px; }
+    .search-box input { width:100%; background:var(--bg-card); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:10px 14px 10px 38px; color:var(--text-main); font-family:inherit; font-size:14px; outline:none; }
+    .search-box input:focus { border-color:var(--neon-blue); box-shadow:0 0 14px rgba(30,107,255,0.3); }
+    .search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:15px; }
+    .tabs { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+    .tabs::-webkit-scrollbar { display:none; }
+    .tab-btn { white-space:nowrap; background:var(--bg-card); border:1px solid rgba(255,255,255,0.08); color:var(--text-muted); padding:8px 15px; border-radius:20px; font-size:13px; font-weight:500; cursor:pointer; }
+    .tab-btn.active { background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple)); color:#fff; border-color:transparent; box-shadow:0 4px 15px rgba(30,107,255,0.45); }
+    .container { max-width:680px; margin:0 auto; padding:18px 16px; }
+    .section-title { font-size:13px; text-transform:uppercase; letter-spacing:2px; color:var(--warm-gold); margin:8px 0 14px; display:flex; align-items:center; gap:10px; }
+    .section-title::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(245,176,65,0.35),transparent); }
+    .menu-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:28px; }
+    .card { background:var(--bg-card); border:1px solid rgba(255,255,255,0.07); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 10px 28px rgba(0,0,0,0.45); }
+    .card-img-wrap { position:relative; width:100%; height:215px; background:#12162e; overflow:hidden; }
+    .card-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+    .badge { position:absolute; top:12px; left:12px; background:rgba(6,7,18,0.78); backdrop-filter:blur(8px); border:1px solid rgba(245,176,65,0.45); color:var(--warm-gold); font-size:11px; font-weight:600; padding:4px 10px; border-radius:12px; }
+    .card-body { padding:16px; display:flex; flex-direction:column; gap:8px; }
+    .card-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .card-title { font-size:17px; font-weight:600; color:#fff; line-height:1.3; }
+    .card-price { font-size:16px; font-weight:700; color:var(--warm-gold); white-space:nowrap; }
+    .card-desc { font-size:13px; line-height:1.5; color:var(--text-muted); }
+    .card-footer { margin-top:6px; display:flex; justify-content:flex-end; }
+    .add-btn { background:rgba(30,107,255,0.14); border:1px solid var(--neon-blue); color:#fff; font-family:inherit; font-size:12px; font-weight:600; padding:7px 14px; border-radius:10px; cursor:pointer; }
+    .add-btn.added { background:var(--neon-blue); box-shadow:0 0 14px rgba(30,107,255,0.5); }
+    .footer { text-align:center; padding:20px 16px 30px; color:var(--text-muted); font-size:12px; border-top:1px solid rgba(255,255,255,0.06); }
+    .footer a { color:var(--neon-blue); text-decoration:none; font-weight:600; }
+    .order-bar { position:fixed; bottom:16px; left:50%; transform:translateX(-50%) translateY(120%); width:calc(100% - 32px); max-width:648px; background:linear-gradient(135deg,#132559,#2a1454); border:1px solid rgba(30,107,255,0.55); box-shadow:0 10px 30px rgba(0,0,0,0.7); border-radius:16px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; z-index:50; transition:transform 0.35s ease; cursor:pointer; }
+    .order-bar.visible { transform:translateX(-50%) translateY(0); }
+    .order-bar-left { display:flex; align-items:center; gap:10px; }
+    .order-count { background:var(--warm-gold); color:#060712; font-weight:700; font-size:13px; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(3,4,10,0.82); backdrop-filter:blur(6px); z-index:100; display:none; align-items:flex-end; justify-content:center; }
+    .modal-backdrop.open { display:flex; }
+    .modal-sheet { width:100%; max-width:680px; background:#0d1022; border-top:1px solid var(--neon-blue); border-radius:24px 24px 0 0; padding:22px 20px 30px; max-height:82vh; overflow-y:auto; }
+    .modal-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    .close-modal { background:rgba(255,255,255,0.08); border:none; color:#fff; width:32px; height:32px; border-radius:50%; font-size:18px; cursor:pointer; }
+    .cart-item { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.07); gap:10px; }
+    .qty-controls { display:flex; align-items:center; gap:10px; }
+    .qty-btn { width:28px; height:28px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.05); color:#fff; font-size:16px; cursor:pointer; }
+    .cart-total-row { display:flex; justify-content:space-between; align-items:center; margin-top:18px; font-size:18px; font-weight:700; }
+    .clear-btn { margin-top:14px; width:100%; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.15); background:transparent; color:var(--text-muted); font-family:inherit; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="neon-rings"><span>A</span></div>
+    <h1 class="brand-title">AURA</h1>
+    <div class="brand-sub" data-i18n="subtitle">Night Club • Lounge • Kitchen</div>
+    <div class="brand-loc">📍 Gewan Resort, New Alamein</div>
+  </header>
+
+  <div class="controls-sticky">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Поиск по меню..." oninput="renderMenu()" />
+    </div>
+    <div class="tabs" id="categoryTabs"></div>
+  </div>
+
+  <main class="container" id="menuContainer"></main>
+
+  <footer class="footer">
+    <p style="margin-bottom:6px;color:#d0d6f0;" data-i18n="slogan">Место, где музыка, атмосфера и вкус объединяются в незабываемую ночь.</p>
+    <p>Instagram: <a href="https://instagram.com/aura.egpt" target="_blank">@aura.egpt</a></p>
+  </footer>
+
+  <div class="order-bar" id="orderBar" onclick="openModal()">
+    <div class="order-bar-left">
+      <div class="order-count" id="orderCount">0</div>
+      <span style="font-size:14px;font-weight:600;" data-i18n="mySelection">Ваш выбор для заказа</span>
+    </div>
+    <div style="font-weight:700;color:var(--warm-gold);" id="orderTotal">0 LE</div>
+  </div>
+
+  <div class="modal-backdrop" id="orderModal" onclick="closeModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <h3 style="font-size:18px;" data-i18n="modalTitle">Выбранные позиции</h3>
+        <button class="close-modal" onclick="closeModal()">×</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;" data-i18n="modalHint">Покажите этот список официанту для быстрого заказа</p>
+      <div id="cartItemsList"></div>
+      <div class="cart-total-row">
+        <span data-i18n="total">Итого:</span>
+        <span style="color:var(--warm-gold);" id="modalTotal">0 LE</span>
+      </div>
+      <button class="clear-btn" onclick="clearCart()" data-i18n="clear">Очистить список</button>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'ru', currentCategory = 'all', cart = {};
+    const i18n = {
+      ru: { subtitle:"Night Club • Lounge • Kitchen", searchPlaceholder:"Поиск блюд...", slogan:"Место, где музыка, атмосфера и вкус объединяются в незабываемую ночь.", mySelection:"Ваш выбор для заказа", modalTitle:"Выбранные позиции", modalHint:"Покажите этот экран официанту", total:"Итого:", clear:"Очистить список", add:"+ В заказ", added:"✓ В списке", empty:"Ничего не найдено", categories:{ all:"Все позиции", pizza:"Пицца", snacks:"Закуски и гриль", desserts:"Десерты" } },
+      en: { subtitle:"Night Club • Lounge • Kitchen", searchPlaceholder:"Search menu...", slogan:"Where music, atmosphere, and taste unite into an unforgettable night.", mySelection:"Your Selection", modalTitle:"Selected Items", modalHint:"Show this screen to your waiter", total:"Total:", clear:"Clear list", add:"+ Add", added:"✓ Added", empty:"No items found", categories:{ all:"All Menu", pizza:"Pizza", snacks:"Snacks & Grill", desserts:"Desserts" } }
+    };
+    const menuItems = [
+      { id:1, category:"pizza", price:500, image:"images/pizza-cheese.jpg", badge:{ru:"Хит вечера",en:"Popular"}, name:{ru:"Пицца «Четыре сыра»",en:"Four Cheese Pizza"}, desc:{ru:"Хрустящее тесто, тянущаяся моцарелла, сливочный сыр и золотистая сырная корочка.",en:"Crispy thin crust, melted mozzarella, creamy cheese blend, and golden baked crust."} },
+      { id:2, category:"pizza", price:500, image:"images/pizza-chicken.jpg", badge:{ru:"Сытная",en:"Chef's Choice"}, name:{ru:"Пицца с курицей и грибами",en:"Chicken & Mushroom Pizza"}, desc:{ru:"Нежное куриное филе, ароматные шампиньоны, томатный соус и расплавленный сыр.",en:"Tender chicken fillet, roasted mushrooms, signature tomato sauce, and melted cheese."} },
+      { id:3, category:"snacks", price:500, image:"images/veggie-sticks.jpg", badge:{ru:"К напиткам",en:"Light Snack"}, name:{ru:"Овощные палочки Fresh",en:"Fresh Veggie Sticks"}, desc:{ru:"Хрустящие брусочки свежего огурца и сладкой моркови — идеальная лёгкая закуска.",en:"Crisp fresh cucumber and sweet carrot sticks — a refreshing light bar snack."} },
+      { id:4, category:"snacks", price:500, image:"images/grilled-veggies.jpg", badge:{ru:"На углях",en:"Chargrilled"}, name:{ru:"Овощи гриль с травами",en:"Chargrilled Herbs Vegetables"}, desc:{ru:"Запечённые на гриле баклажаны, сладкий перец и красный лук с пряными травами.",en:"Flame-grilled eggplant, sweet bell pepper, and red onion seasoned with aromatic herbs."} },
+      { id:5, category:"desserts", price:500, image:"images/cheesecake.jpg", badge:{ru:"Нежный",en:"Sweet"}, name:{ru:"Чизкейк с ягодным соусом",en:"Berry Sauce Cheesecake"}, desc:{ru:"Классический сливочный чизкейк на песочной основе с ягодным конфитюром и белым шоколадом.",en:"Classic creamy cheesecake on a biscuit base topped with berry compote and white chocolate."} },
+      { id:6, category:"desserts", price:500, image:"images/fondant.jpg", badge:{ru:"Горячий",en:"Signature"}, name:{ru:"Шоколадный фондан с мороженым",en:"Chocolate Fondant & Ice Cream"}, desc:{ru:"Тёплый кекс с жидким шоколадным центром, шариком ванильного мороженого, крамблом и фисташкой.",en:"Warm molten chocolate cake served with vanilla ice cream, crumble, and crushed pistachios."} }
+    ];
+    function setLang(l){ currentLang=l; document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase()===l)); document.getElementById('searchInput').placeholder=i18n[l].searchPlaceholder; document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');if(i18n[l][k])e.textContent=i18n[l][k];}); renderTabs(); renderMenu(); updateCartUI(); }
+    function renderTabs(){ const c=i18n[currentLang].categories; document.getElementById('categoryTabs').innerHTML=Object.keys(c).map(k=>`<button class="tab-btn ${currentCategory===k?'active':''}" onclick="selectCategory('${k}')">${c[k]}</button>`).join(''); }
+    function selectCategory(c){ currentCategory=c; renderTabs(); renderMenu(); }
+    function renderMenu(){
+      const cont=document.getElementById('menuContainer'), q=document.getElementById('searchInput').value.toLowerCase().trim();
+      const f=menuItems.filter(i=>(currentCategory==='all'||i.category===currentCategory)&&(i.name[currentLang].toLowerCase().includes(q)||i.desc[currentLang].toLowerCase().includes(q)));
+      if(!f.length){ cont.innerHTML=`<p style="text-align:center;color:var(--text-muted);padding:40px 0;">${i18n[currentLang].empty}</p>`; return; }
+      const cats=currentCategory==='all'?['pizza','snacks','desserts']:[currentCategory]; let h='';
+      cats.forEach(ck=>{ const g=f.filter(i=>i.category===ck); if(!g.length)return; h+=`<div class="section-title">${i18n[currentLang].categories[ck]}</div><div class="menu-grid">`; g.forEach(i=>{ const ic=cart[i.id]>0; h+=`<article class="card"><div class="card-img-wrap"><img src="${i.image}" alt="${i.name[currentLang]}" loading="lazy" onerror="this.src='https://placehold.co/600x400/0e1124/f5b041?text=AURA+MENU'">${i.badge?`<span class="badge">${i.badge[currentLang]}</span>`:''}</div><div class="card-body"><div class="card-header"><h3 class="card-title">${i.name[currentLang]}</h3><span class="card-price">${i.price} LE</span></div><p class="card-desc">${i.desc[currentLang]}</p><div class="card-footer"><button class="add-btn ${ic?'added':''}" onclick="addToCart(${i.id})">${ic?`${i18n[currentLang].added} (${cart[i.id]})`:i18n[currentLang].add}</button></div></div></article>`; }); h+='</div>'; });
+      cont.innerHTML=h;
+    }
+    function addToCart(id){ cart[id]=(cart[id]||0)+1; renderMenu(); updateCartUI(); }
+    function changeQty(id,d){ if(!cart[id])return; cart[id]+=d; if(cart[id]<=0)delete cart[id]; renderMenu(); updateCartUI(); renderModalItems(); }
+    function clearCart(){ cart={}; renderMenu(); updateCartUI(); closeModal(); }
+    function updateCartUI(){ let c=0,t=0; Object.keys(cart).forEach(id=>{const i=menuItems.find(x=>x.id==id);if(i){c+=cart[id];t+=i.price*cart[id];}}); document.getElementById('orderCount').textContent=c; document.getElementById('orderTotal').textContent=t+' LE'; document.getElementById('modalTotal').textContent=t+' LE'; document.getElementById('orderBar').classList.toggle('visible',c>0); }
+    function openModal(){ renderModalItems(); document.getElementById('orderModal').classList.add('open'); }
+    function closeModal(e){ if(!e||e.target.id==='orderModal')document.getElementById('orderModal').classList.remove('open'); }
+    function renderModalItems(){ const l=document.getElementById('cartItemsList'),ids=Object.keys(cart); if(!ids.length){closeModal();return;} l.innerHTML=ids.map(id=>{const i=menuItems.find(x=>x.id==id);return `<div class="cart-item"><div><div style="font-weight:600;font-size:14px;">${i.name[currentLang]}</div><div style="color:var(--warm-gold);font-size:13px;">${i.price*cart[id]} LE</div></div><div class="qty-controls"><button class="qty-btn" onclick="changeQty(${id},-1)">−</button><span style="min-width:18px;text-align:center;font-weight:600;">${cart[id]}</span><button class="qty-btn" onclick="changeQty(${id},1)">+</button></div></div>`;}).join(''); }
+    renderTabs(); renderMenu();
+  </script>
+</body>
+</html>
